@@ -1,118 +1,117 @@
-<div class="min-h-screen bg-stone-100 flex items-center justify-center px-4 py-12">
-  <div class="w-full max-w-md">
-    <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-stone-950 text-white shadow-md mb-4">
-        <fa-icon [icon]="faShieldAlt" class="text-2xl"></fa-icon>
+<div class="min-h-screen flex items-center justify-center p-5">
+  <div class="w-full max-w-[440px]">
+    <div class="retro-card p-6 pb-7 flex flex-col gap-5">
+      <!-- Retro Status Bar -->
+      <div class="retro-status-bar">
+        <span>{{ currentTime() }}</span>
+        <span>[ ADMIN GATE ]</span>
       </div>
-      <h1 class="login-title text-6xl text-stone-950 tracking-wide leading-none m-0">
-        CHORES ADMIN
-      </h1>
-      <p class="text-sm text-stone-600 mt-2">
-        Sign in to manage household chores, assignees, and rotations.
-      </p>
-    </div>
 
-    <div class="bg-white border-2 border-stone-950 rounded-2xl shadow-lg p-6 sm:p-8">
-      @if (errorMessage()) {
-        <div
-          role="alert"
-          class="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
-        >
-          {{ errorMessage() }}
-        </div>
-      }
+      <!-- Nav Header -->
+      <div
+        class="retro-nav-header text-center"
+        [style.background]="errorMessage() ? 'var(--red)' : null"
+      >
+        {{ errorMessage() ? 'AUTH ERROR' : 'CHORES ADMIN' }}
+      </div>
 
-      @if (authConfig().localEnabled) {
-        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
-          <div>
-            <label for="username" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-              Username
-            </label>
-            <input
-              id="username"
-              type="text"
-              formControlName="username"
-              autocomplete="username"
-              placeholder="Enter admin username"
-              class="w-full rounded-xl border-2 border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-950 placeholder:text-stone-400 focus:border-stone-950 focus:bg-white focus:outline-none transition"
-            />
-            @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
-              <p class="mt-1 text-xs text-red-700">Username is required.</p>
-            }
+      <!-- Inner White Block -->
+      <div class="retro-block p-5 flex flex-col gap-4">
+        @if (errorMessage()) {
+          <div role="alert" class="retro-error-box text-center">
+            {{ errorMessage() }}
           </div>
+        }
 
-          <div>
-            <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-              Password
-            </label>
-            <div class="relative">
+        @if (authConfig().localEnabled) {
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4" novalidate>
+            <div>
+              <label for="username" class="retro-label">Username</label>
               <input
-                id="password"
-                [type]="hidePassword() ? 'password' : 'text'"
-                formControlName="password"
-                autocomplete="current-password"
-                placeholder="Enter password"
-                class="w-full rounded-xl border-2 border-stone-300 bg-stone-50 px-3.5 py-2.5 pr-11 text-sm text-stone-950 placeholder:text-stone-400 focus:border-stone-950 focus:bg-white focus:outline-none transition"
+                id="username"
+                type="text"
+                formControlName="username"
+                autocomplete="username"
+                placeholder="Enter admin username"
+                class="retro-input"
               />
-              <button
-                type="button"
-                (click)="togglePasswordVisibility()"
-                [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
-                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-stone-500 hover:text-stone-900"
-              >
-                <fa-icon [icon]="hidePassword() ? faEye : faEyeSlash"></fa-icon>
-              </button>
+              @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+                <p class="retro-field-error m-0">Username is required.</p>
+              }
             </div>
-            @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
-              <p class="mt-1 text-xs text-red-700">Password is required.</p>
-            }
+
+            <div>
+              <label for="password" class="retro-label">Password</label>
+              <div class="relative">
+                <input
+                  id="password"
+                  [type]="hidePassword() ? 'password' : 'text'"
+                  formControlName="password"
+                  autocomplete="current-password"
+                  placeholder="Enter password"
+                  class="retro-input pr-12"
+                />
+                <button
+                  type="button"
+                  (click)="togglePasswordVisibility()"
+                  [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+                  class="absolute inset-y-0 right-0 flex items-center px-3.5 text-black hover:text-[#2962FF] bg-transparent border-0 cursor-pointer text-lg"
+                >
+                  <fa-icon [icon]="hidePassword() ? faEye : faEyeSlash"></fa-icon>
+                </button>
+              </div>
+              @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+                <p class="retro-field-error m-0">Password is required.</p>
+              }
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="submitting()"
+              class="retro-btn retro-btn-primary retro-btn-lg w-full mt-1"
+            >
+              @if (submitting()) {
+                <fa-icon [icon]="faSpinner" [spin]="true" class="text-xl"></fa-icon>
+                <span>Signing in…</span>
+              } @else {
+                <fa-icon [icon]="faLock" class="text-xl"></fa-icon>
+                <span>Sign in</span>
+              }
+            </button>
+          </form>
+        }
+
+        @if (authConfig().localEnabled && authConfig().pocketIdEnabled) {
+          <div class="flex items-center gap-3 my-1">
+            <div class="flex-1 border-t-4 border-dashed border-black"></div>
+            <span class="text-lg">OR</span>
+            <div class="flex-1 border-t-4 border-dashed border-black"></div>
           </div>
+        }
 
+        @if (authConfig().pocketIdEnabled) {
           <button
-            type="submit"
+            type="button"
+            (click)="onPocketIdLogin()"
             [disabled]="submitting()"
-            class="w-full mt-2 flex items-center justify-center gap-2 rounded-xl bg-stone-950 px-4 py-3 text-sm font-semibold text-white hover:bg-stone-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
+            class="retro-btn retro-btn-blue w-full py-3 text-2xl"
           >
-            @if (submitting()) {
-              <fa-icon [icon]="faSpinner" [spin]="true"></fa-icon>
-              <span>Signing in…</span>
-            } @else {
-              <fa-icon [icon]="faLock"></fa-icon>
-              <span>Sign in</span>
-            }
+            <fa-icon [icon]="faShieldAlt" class="text-lg"></fa-icon>
+            <span>Sign in with Pocket ID</span>
           </button>
-        </form>
-      }
+        }
 
-      @if (authConfig().localEnabled && authConfig().pocketIdEnabled) {
-        <div class="my-6 flex items-center gap-3">
-          <div class="h-px flex-1 bg-stone-200"></div>
-          <span class="text-xs font-medium uppercase tracking-wider text-stone-400">or</span>
-          <div class="h-px flex-1 bg-stone-200"></div>
-        </div>
-      }
+        @if (!authConfig().localEnabled && !authConfig().pocketIdEnabled) {
+          <p class="text-center text-xl m-0">
+            No authentication methods are currently enabled on chores-host.
+          </p>
+        }
+      </div>
 
-      @if (authConfig().pocketIdEnabled) {
-        <button
-          type="button"
-          (click)="onPocketIdLogin()"
-          [disabled]="submitting()"
-          class="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-stone-950 bg-white px-4 py-3 text-sm font-semibold text-stone-950 hover:bg-stone-100 disabled:opacity-60 transition"
-        >
-          <fa-icon [icon]="faShieldAlt"></fa-icon>
-          <span>Sign in with Pocket ID</span>
-        </button>
-      }
-
-      @if (!authConfig().localEnabled && !authConfig().pocketIdEnabled) {
-        <p class="text-center text-sm text-stone-600">
-          No authentication methods are currently enabled on chores-host.
-        </p>
-      }
-    </div>
-
-    <div class="text-center text-xs text-stone-500 mt-6">
-      Sessions use short-lived in-memory tokens and HttpOnly rotating refresh cookies.
+      <!-- Instruction Footer -->
+      <div class="text-center text-lg leading-tight">
+        SIGN IN TO MANAGE HOUSEHOLD CHORES, ASSIGNEES, AND ROTATIONS.
+      </div>
     </div>
   </div>
 </div>

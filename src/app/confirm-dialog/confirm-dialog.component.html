@@ -1,10 +1,10 @@
-<div class="w-64 p-5">
-    <h1 mat-dialog-title>{{ data.header }}</h1>
-    <div mat-dialog-content class="mb-5">
-      <p>{{ data.message }}</p>
-    </div>
-    <div mat-dialog-actions class="w-max mx-auto">
-      <button mat-raised-button (click)="onNoClick()">No</button>
-      <button mat-raised-button class="primary-btn" (click)="onYesClick()">Yes</button>
-    </div>
+<div class="w-80 sm:w-96 p-5 flex flex-col gap-4">
+  <div class="retro-nav-header text-center">{{ data.header }}</div>
+  <div class="retro-block-flat p-4 text-center text-xl">
+    <p class="m-0">{{ data.message }}</p>
+  </div>
+  <div class="flex justify-end gap-3">
+    <button type="button" class="retro-btn" (click)="onNoClick()">No</button>
+    <button type="button" class="retro-btn retro-btn-primary" (click)="onYesClick()">Yes</button>
+  </div>
 </div>

@@ -27,13 +27,13 @@ export interface AssignmentDialogResult {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MatDialogModule],
   template: `
-    <div class="w-80 sm:w-96 p-6">
-      <h2 class="text-xl font-bold text-stone-950 mb-4 m-0">
+    <div class="w-80 sm:w-[420px] p-5 flex flex-col gap-4">
+      <div class="retro-nav-header text-center">
         {{ data.mode === 'create' ? 'New Chore Assignment' : 'Edit Chore Assignment' }}
-      </h2>
+      </div>
 
       @if (availablePersons.length === 0 || availableTasks.length === 0) {
-        <div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 mb-4">
+        <div class="retro-warning-box text-center">
           @if (availablePersons.length === 0) {
             No unassigned assignees available. Add an assignee or unassign one first.
           } @else {
@@ -44,70 +44,66 @@ export interface AssignmentDialogResult {
           <button
             type="button"
             (click)="cancel()"
-            class="rounded-xl bg-stone-950 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-800"
+            class="retro-btn retro-btn-primary"
           >
             Close
           </button>
         </div>
       } @else {
-        <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
-          <div>
-            <label for="personId" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-              Assignee
-            </label>
-            <select
-              id="personId"
-              formControlName="personId"
-              class="w-full rounded-xl border-2 border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-950 focus:border-stone-950 focus:bg-white focus:outline-none"
-            >
-              @for (person of availablePersons; track person.id) {
-                <option [ngValue]="person.id">{{ person.name }}</option>
-              }
-            </select>
-          </div>
-
-          <div>
-            <label for="taskId" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-              Chore
-            </label>
-            <select
-              id="taskId"
-              formControlName="taskId"
-              class="w-full rounded-xl border-2 border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-950 focus:border-stone-950 focus:bg-white focus:outline-none"
-            >
-              @for (task of availableTasks; track task.id) {
-                <option [ngValue]="task.id">{{ task.name }} (#{{ task.sequence }})</option>
-              }
-            </select>
-          </div>
-
-          @if (data.mode === 'edit') {
+        <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+          <div class="retro-block-flat p-4 flex flex-col gap-4">
             <div>
-              <label for="status" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-                Status
-              </label>
+              <label for="personId" class="retro-label">Assignee</label>
               <select
-                id="status"
-                formControlName="status"
-                class="w-full rounded-xl border-2 border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-950 focus:border-stone-950 focus:bg-white focus:outline-none"
+                id="personId"
+                formControlName="personId"
+                class="retro-select"
               >
-                <option value="PENDING">PENDING</option>
-                <option value="DONE">DONE</option>
+                @for (person of availablePersons; track person.id) {
+                  <option [ngValue]="person.id">{{ person.name }}</option>
+                }
               </select>
             </div>
-          }
 
-          <div class="flex justify-end gap-2 pt-2">
+            <div>
+              <label for="taskId" class="retro-label">Chore</label>
+              <select
+                id="taskId"
+                formControlName="taskId"
+                class="retro-select"
+              >
+                @for (task of availableTasks; track task.id) {
+                  <option [ngValue]="task.id">{{ task.name }} (#{{ task.sequence }})</option>
+                }
+              </select>
+            </div>
+
+            @if (data.mode === 'edit') {
+              <div>
+                <label for="status" class="retro-label">Status</label>
+                <select
+                  id="status"
+                  formControlName="status"
+                  class="retro-select"
+                >
+                  <option value="PENDING">PENDING</option>
+                  <option value="DONE">DONE</option>
+                </select>
+              </div>
+            }
+          </div>
+
+          <div class="flex justify-end gap-3">
             <button
               type="button"
               (click)="cancel()"
-              class="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
+              class="retro-btn"
             >
               Cancel
             </button>
             <button
               type="submit"
-              class="rounded-xl bg-stone-950 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-800"
+              class="retro-btn retro-btn-primary"
             >
               {{ data.mode === 'create' ? 'Assign' : 'Save Changes' }}
             </button>

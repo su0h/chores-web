@@ -25,55 +25,57 @@ export interface EntityDialogResult {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule],
   template: `
-    <div class="w-80 sm:w-96 p-6">
-      <h2 class="text-xl font-bold text-stone-950 mb-4 m-0">{{ data.title }}</h2>
-      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
-        <div>
-          <label for="entityName" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-            {{ data.label }}
-          </label>
-          <input
-            id="entityName"
-            type="text"
-            formControlName="name"
-            [placeholder]="data.placeholder"
-            class="w-full rounded-xl border-2 border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-950 focus:border-stone-950 focus:bg-white focus:outline-none"
-          />
-          @if (form.controls.name.touched && form.controls.name.hasError('required')) {
-            <p class="mt-1 text-xs text-red-700">Name is required.</p>
-          }
-          @if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
-            <p class="mt-1 text-xs text-red-700">Maximum length is 100 characters.</p>
+    <div class="w-80 sm:w-[420px] p-5 flex flex-col gap-4">
+      <div class="retro-nav-header text-center">{{ data.title }}</div>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+        <div class="retro-block-flat p-4 flex flex-col gap-4">
+          <div>
+            <label for="entityName" class="retro-label">
+              {{ data.label }}
+            </label>
+            <input
+              id="entityName"
+              type="text"
+              formControlName="name"
+              [placeholder]="data.placeholder"
+              class="retro-input"
+            />
+            @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+              <p class="retro-field-error m-0">Name is required.</p>
+            }
+            @if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
+              <p class="retro-field-error m-0">Maximum length is 100 characters.</p>
+            }
+          </div>
+
+          @if (data.showSequence) {
+            <div>
+              <label for="entitySequence" class="retro-label">
+                Rotation Sequence (0 = first)
+              </label>
+              <input
+                id="entitySequence"
+                type="number"
+                min="0"
+                [max]="data.maxSequence ?? 99"
+                formControlName="sequence"
+                class="retro-input"
+              />
+            </div>
           }
         </div>
 
-        @if (data.showSequence) {
-          <div>
-            <label for="entitySequence" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-              Rotation Sequence (0 = first)
-            </label>
-            <input
-              id="entitySequence"
-              type="number"
-              min="0"
-              [max]="data.maxSequence ?? 99"
-              formControlName="sequence"
-              class="w-full rounded-xl border-2 border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-950 focus:border-stone-950 focus:bg-white focus:outline-none"
-            />
-          </div>
-        }
-
-        <div class="flex justify-end gap-2 pt-2">
+        <div class="flex justify-end gap-3">
           <button
             type="button"
             (click)="cancel()"
-            class="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
+            class="retro-btn"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="rounded-xl bg-stone-950 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-800"
+            class="retro-btn retro-btn-primary"
           >
             {{ data.submitLabel || 'Save' }}
           </button>

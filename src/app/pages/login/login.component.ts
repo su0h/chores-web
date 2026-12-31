@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -26,6 +26,7 @@ export class LoginComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly faLock = faLock;
   protected readonly faEye = faEye;
@@ -37,6 +38,7 @@ export class LoginComponent implements OnInit {
   protected readonly submitting = signal(false);
   protected readonly hidePassword = signal(true);
   protected readonly errorMessage = signal<string | null>(null);
+  protected readonly currentTime = signal(this.formatClock());
 
   protected readonly loginForm = this.fb.nonNullable.group({
     username: ['', [Validators.required]],
@@ -44,6 +46,11 @@ export class LoginComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    const timer = setInterval(() => {
+      this.currentTime.set(this.formatClock());
+    }, 1000);
+    this.destroyRef.onDestroy(() => clearInterval(timer));
+
     const errorParam = this.route.snapshot.queryParamMap.get('error');
     if (errorParam === 'oidc_denied') {
       this.errorMessage.set('Pocket ID sign-in was cancelled or denied.');
@@ -56,6 +63,14 @@ export class LoginComponent implements OnInit {
         'Pocket ID sign-in failed. Please try again or contact an administrator.'
       );
     }
+  }
+
+  private formatClock(): string {
+    return new Date().toLocaleTimeString('en-US', {
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   }
 
   protected togglePasswordVisibility(): void {

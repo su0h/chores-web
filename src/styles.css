@@ -1,16 +1,420 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles & Retro Check-In Design System (copied from chores-host check-in.html) */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-    font-family: 'bebas-neue';
-    src: url('./assets/BebasNeue-Regular.ttf') format("opentype");
+:root {
+  --bg-light: #F4F4F4;
+  --card-yellow: #FFD600;
+  --nav-blue: #2962FF;
+  --task-white: #FFFFFF;
+  --assignee-cyan: #00FFFF;
+  --btn-green: #00E676;
+  --btn-active: #00B25C;
+  --text: #000000;
+  --red: #FF1744;
 }
 
 @font-face {
-    font-family: 'roboto-reg';
-    src: url('./assets/Roboto-Regular.ttf') format("opentype");
+  font-family: 'bebas-neue';
+  src: url('./assets/BebasNeue-Regular.ttf') format("opentype");
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+@font-face {
+  font-family: 'roboto-reg';
+  src: url('./assets/Roboto-Regular.ttf') format("opentype");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bg-light);
+  background-image: radial-gradient(var(--text) 2px, transparent 2px);
+  background-size: 24px 24px;
+  font-family: 'VT323', monospace;
+  color: var(--text);
+  text-transform: uppercase;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* --- Retro Design Primitives --- */
+
+.retro-card {
+  background: var(--card-yellow);
+  border: 6px solid var(--text);
+  box-shadow: 12px 12px 0px var(--text);
+  position: relative;
+}
+
+.retro-card-sm {
+  background: var(--card-yellow);
+  border: 4px solid var(--text);
+  box-shadow: 8px 8px 0px var(--text);
+  position: relative;
+}
+
+.retro-block {
+  background: var(--task-white);
+  border: 4px solid var(--text);
+  box-shadow: 8px 8px 0px var(--text);
+}
+
+.retro-block-flat {
+  background: var(--task-white);
+  border: 4px solid var(--text);
+  box-shadow: 6px 6px 0px var(--text);
+}
+
+.retro-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  border-bottom: 4px dashed var(--text);
+  padding-bottom: 10px;
+}
+
+.retro-nav-header {
+  background: var(--nav-blue);
+  color: var(--task-white);
+  border: 4px solid var(--text);
+  box-shadow: 6px 6px 0px var(--text);
+  padding: 10px 16px;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
+
+.retro-error-box {
+  background: var(--red);
+  color: var(--task-white);
+  border: 4px solid var(--text);
+  box-shadow: 6px 6px 0px var(--text);
+  padding: 10px 14px;
+  font-size: 20px;
+}
+
+.retro-warning-box {
+  background: var(--assignee-cyan);
+  color: var(--text);
+  border: 4px solid var(--text);
+  box-shadow: 6px 6px 0px var(--text);
+  padding: 10px 14px;
+  font-size: 20px;
+}
+
+/* --- Retro Tactile Buttons --- */
+
+.retro-btn {
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--task-white);
+  color: var(--text);
+  border: 4px solid var(--text);
+  box-shadow: 5px 5px 0px var(--text);
+  padding: 8px 16px;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s step-end, box-shadow 0.08s step-end, background 0.08s step-end;
+}
+
+.retro-btn:hover:not(:disabled) {
+  background: var(--assignee-cyan);
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translate(5px, 5px);
+  box-shadow: 0px 0px 0px var(--text);
+}
+
+.retro-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.retro-btn-primary {
+  background: var(--btn-green);
+  color: var(--text);
+}
+
+.retro-btn-primary:hover:not(:disabled) {
+  background: #2bff90;
+}
+
+.retro-btn-primary:active:not(:disabled) {
+  background: var(--btn-active);
+}
+
+.retro-btn-blue {
+  background: var(--nav-blue);
+  color: var(--task-white);
+}
+
+.retro-btn-blue:hover:not(:disabled) {
+  background: #4477ff;
+}
+
+.retro-btn-blue:active:not(:disabled) {
+  background: #1c44b2;
+}
+
+.retro-btn-danger {
+  background: var(--red);
+  color: var(--task-white);
+}
+
+.retro-btn-danger:hover:not(:disabled) {
+  background: #ff4569;
+}
+
+.retro-btn-danger:active:not(:disabled) {
+  background: #c4002b;
+}
+
+.retro-btn-cyan {
+  background: var(--assignee-cyan);
+  color: var(--text);
+}
+
+.retro-btn-yellow {
+  background: var(--card-yellow);
+  color: var(--text);
+}
+
+.retro-btn-sm {
+  border-width: 3px;
+  box-shadow: 3px 3px 0px var(--text);
+  padding: 5px 10px;
+  font-size: 19px;
+}
+
+.retro-btn-sm:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px var(--text);
+}
+
+.retro-btn-lg {
+  padding: 14px 20px;
+  font-size: 30px;
+  box-shadow: 6px 6px 0px var(--text);
+}
+
+.retro-btn-lg:active:not(:disabled) {
+  transform: translate(6px, 6px);
+  box-shadow: 0px 0px 0px var(--text);
+}
+
+/* --- Retro Form Inputs --- */
+
+.retro-label {
+  display: block;
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+
+.retro-input,
+.retro-select {
+  width: 100%;
+  background: var(--task-white);
+  color: var(--text);
+  border: 4px solid var(--text);
+  box-shadow: 4px 4px 0px var(--text);
+  padding: 8px 12px;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  line-height: 1.2;
+  text-transform: none;
+  border-radius: 0;
+  outline: none;
+  transition: background 0.08s step-end;
+}
+
+.retro-input::placeholder {
+  color: #666666;
+  text-transform: uppercase;
+}
+
+.retro-input:focus,
+.retro-select:focus {
+  background: #FFFDE7;
+  box-shadow: 4px 4px 0px var(--nav-blue);
+  border-color: var(--text);
+}
+
+.retro-field-error {
+  margin-top: 6px;
+  font-size: 18px;
+  color: var(--red);
+}
+
+/* --- Retro Badges & Tabs --- */
+
+.retro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 3px solid var(--text);
+  box-shadow: 3px 3px 0px var(--text);
+  padding: 2px 10px;
+  font-size: 18px;
+  line-height: 1.1;
+  background: var(--task-white);
+  color: var(--text);
+}
+
+.retro-badge-done {
+  background: var(--red);
+  color: var(--task-white);
+  transform: rotate(-3deg);
+}
+
+.retro-badge-pending {
+  background: var(--card-yellow);
+  color: var(--text);
+}
+
+.retro-badge-cyan {
+  background: var(--assignee-cyan);
+  color: var(--text);
+}
+
+.retro-badge-blue {
+  background: var(--nav-blue);
+  color: var(--task-white);
+}
+
+.retro-badge-muted {
+  background: var(--bg-light);
+  color: #444444;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* --- Retro Tabs --- */
+
+.retro-tab {
+  appearance: none;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border: 4px solid var(--text);
+  background: var(--task-white);
+  color: var(--text);
+  box-shadow: 4px 4px 0px var(--text);
+  cursor: pointer;
+  transition: transform 0.08s step-end, box-shadow 0.08s step-end, background 0.08s step-end;
+}
+
+.retro-tab:hover {
+  background: var(--assignee-cyan);
+}
+
+.retro-tab-active {
+  background: var(--nav-blue);
+  color: var(--task-white);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--text);
+}
+
+.retro-tab-active:hover {
+  background: var(--nav-blue);
+}
+
+/* --- Retro Table --- */
+
+.retro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 22px;
+}
+
+.retro-table thead tr {
+  background: var(--text);
+  color: var(--task-white);
+}
+
+.retro-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+}
+
+.retro-table td {
+  padding: 12px 16px;
+  border-bottom: 3px dashed var(--text);
+  vertical-align: middle;
+}
+
+.retro-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.retro-table tbody tr:hover {
+  background: #FFF9C4;
+}
+
+.retro-table tbody tr.retro-row-selected {
+  background: var(--assignee-cyan);
+}
+
+/* --- Angular Material Dialog & Snackbar Overrides --- */
+
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.65) !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: var(--card-yellow) !important;
+  border: 6px solid var(--text) !important;
+  border-radius: 0 !important;
+  box-shadow: 12px 12px 0px var(--text) !important;
+  color: var(--text) !important;
+  font-family: 'VT323', monospace !important;
+  overflow: visible !important;
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  background-color: var(--text) !important;
+  border: 4px solid var(--card-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0px var(--text) !important;
+  color: var(--task-white) !important;
+  font-family: 'VT323', monospace !important;
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  font-family: 'VT323', monospace !important;
+  font-size: 20px !important;
+  text-transform: uppercase !important;
+  color: var(--task-white) !important;
+}
+
+.mat-mdc-snack-bar-container .mat-mdc-snack-bar-action {
+  font-family: 'VT323', monospace !important;
+  font-size: 20px !important;
+  text-transform: uppercase !important;
+  color: var(--card-yellow) !important;
+}

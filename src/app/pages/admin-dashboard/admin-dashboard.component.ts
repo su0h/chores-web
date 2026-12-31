@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -53,6 +53,7 @@ export class AdminDashboardComponent implements OnInit {
   private readonly snackBar = inject(MatSnackBar);
   private readonly datePipe = inject(DatePipe);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly faPlus = faPlus;
   protected readonly faPen = faPen;
@@ -69,6 +70,7 @@ export class AdminDashboardComponent implements OnInit {
   protected readonly activeTab = signal<ActiveTab>('assignments');
   protected readonly loading = signal(false);
   protected readonly busy = signal(false);
+  protected readonly currentTime = signal(this.formatClock());
 
   protected readonly persons = signal<AdminPerson[]>([]);
   protected readonly tasks = signal<AdminTask[]>([]);
@@ -89,7 +91,20 @@ export class AdminDashboardComponent implements OnInit {
   );
 
   ngOnInit(): void {
+    const timer = setInterval(() => {
+      this.currentTime.set(this.formatClock());
+    }, 1000);
+    this.destroyRef.onDestroy(() => clearInterval(timer));
+
     this.reloadAll();
+  }
+
+  private formatClock(): string {
+    return new Date().toLocaleTimeString('en-US', {
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   }
 
   protected setTab(tab: ActiveTab): void {

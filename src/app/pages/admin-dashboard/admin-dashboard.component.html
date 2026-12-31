@@ -1,373 +1,389 @@
-<div class="min-h-screen bg-stone-100 text-stone-950">
-  <!-- Top Bar -->
-  <header class="bg-white border-b-2 border-stone-950 sticky top-0 z-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="dashboard-title text-4xl sm:text-5xl leading-none tracking-wide m-0">
-          CHORES ADMIN
-        </h1>
-        <p class="text-xs text-stone-500 mt-0.5 m-0">Household Assignment Console</p>
+<div class="min-h-screen py-6 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto flex flex-col gap-6">
+    <!-- Top Retro Console Card -->
+    <header class="retro-card p-5 sm:p-6 flex flex-col gap-5">
+      <!-- Retro Status Bar -->
+      <div class="retro-status-bar">
+        <span>{{ currentTime() }}</span>
+        <span>[ ADMIN CONSOLE ]</span>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        @if (user()) {
-          <div class="flex items-center gap-2 rounded-xl border border-stone-300 bg-stone-50 px-3 py-1.5 text-xs">
-            <span class="font-semibold text-stone-900">{{ user()!.username }}</span>
-            <span class="rounded-md bg-stone-900 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white">
-              {{ user()!.authMethod === 'pocket-id' ? 'Pocket ID' : 'Local' }}
-            </span>
-          </div>
-        }
+      <!-- Header Banner & Session Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="retro-nav-header flex items-center gap-3">
+          <span>CHORES ADMIN</span>
+        </div>
 
-        @if (isLocalAuth()) {
+        <div class="flex items-center gap-2.5 flex-wrap">
+          @if (user()) {
+            <div class="retro-badge retro-badge-cyan py-1.5 px-3 text-xl">
+              <span>{{ user()!.username }}</span>
+              <span class="bg-black text-white px-1.5 py-0.5 text-base leading-none ml-1">
+                {{ user()!.authMethod === 'pocket-id' ? 'Pocket ID' : 'Local' }}
+              </span>
+            </div>
+          }
+
+          @if (isLocalAuth()) {
+            <button
+              type="button"
+              (click)="openChangePassword()"
+              class="retro-btn retro-btn-sm"
+            >
+              <fa-icon [icon]="faKey" class="text-sm"></fa-icon>
+              <span class="hidden sm:inline">Password</span>
+            </button>
+          }
+
           <button
             type="button"
-            (click)="openChangePassword()"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100 transition"
+            (click)="signOut()"
+            class="retro-btn retro-btn-danger retro-btn-sm"
           >
-            <fa-icon [icon]="faKey"></fa-icon>
-            <span class="hidden sm:inline">Password</span>
+            <fa-icon [icon]="faSignOutAlt" class="text-sm"></fa-icon>
+            <span>Sign out</span>
           </button>
-        }
-
-        <button
-          type="button"
-          (click)="signOut()"
-          class="inline-flex items-center gap-1.5 rounded-xl bg-stone-950 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 transition"
-        >
-          <fa-icon [icon]="faSignOutAlt"></fa-icon>
-          <span>Sign out</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <!-- Rotation Bar -->
-    <section class="bg-white border-2 border-stone-950 rounded-2xl shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">
-          Rotation Status
-        </div>
-        <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <span>
-            <span class="font-semibold">{{ assignments().length }}</span> active assignments
-          </span>
-          <span class="text-stone-400 hidden sm:inline">•</span>
-          <span class="text-stone-600">
-            Last modified: <span class="font-medium text-stone-900">{{ lastModifiedFormatted() }}</span>
-          </span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          [disabled]="busy() || loading() || assignments().length === 0"
-          (click)="confirmShift(false)"
-          class="inline-flex items-center gap-2 rounded-xl border-2 border-stone-950 bg-white px-3.5 py-2 text-xs font-semibold text-stone-950 hover:bg-stone-100 disabled:opacity-50 disabled:cursor-not-allowed transition"
-        >
-          <fa-icon [icon]="faArrowLeft"></fa-icon>
-          <span>Unshift</span>
-        </button>
-        <button
-          type="button"
-          [disabled]="busy() || loading() || assignments().length === 0"
-          (click)="confirmShift(true)"
-          class="inline-flex items-center gap-2 rounded-xl bg-stone-950 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-50 disabled:cursor-not-allowed transition"
-        >
-          <span>Shift Forward</span>
-          <fa-icon [icon]="faArrowRight"></fa-icon>
-        </button>
-      </div>
-    </section>
+      <!-- Rotation Status Block -->
+      <section class="retro-block-flat p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-lg tracking-wider opacity-75">
+            [ ROTATION STATUS ]
+          </div>
+          <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-2xl">
+            <span>
+              <strong>{{ assignments().length }}</strong> ACTIVE ASSIGNMENTS
+            </span>
+            <span class="hidden sm:inline">//</span>
+            <span>
+              LAST MODIFIED: <strong>{{ lastModifiedFormatted() }}</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+          <button
+            type="button"
+            [disabled]="busy() || loading() || assignments().length === 0"
+            (click)="confirmShift(false)"
+            class="retro-btn"
+          >
+            <fa-icon [icon]="faArrowLeft" class="text-base"></fa-icon>
+            <span>Unshift</span>
+          </button>
+          <button
+            type="button"
+            [disabled]="busy() || loading() || assignments().length === 0"
+            (click)="confirmShift(true)"
+            class="retro-btn retro-btn-primary"
+          >
+            <span>Shift Forward</span>
+            <fa-icon [icon]="faArrowRight" class="text-base"></fa-icon>
+          </button>
+        </div>
+      </section>
+    </header>
 
     <!-- Navigation Tabs -->
-    <nav class="flex gap-2 border-b-2 border-stone-200 pb-0" aria-label="Admin sections">
+    <nav class="flex flex-wrap gap-3" aria-label="Admin sections">
       <button
         type="button"
         (click)="setTab('assignments')"
-        [class]="activeTab() === 'assignments'
-          ? 'border-b-4 border-stone-950 px-4 py-2.5 text-sm font-bold text-stone-950 -mb-[2px]'
-          : 'border-b-4 border-transparent px-4 py-2.5 text-sm font-medium text-stone-500 hover:text-stone-900 -mb-[2px]'"
+        [class]="activeTab() === 'assignments' ? 'retro-tab retro-tab-active' : 'retro-tab'"
       >
         Chore Assignments ({{ assignments().length }})
       </button>
       <button
         type="button"
         (click)="setTab('persons')"
-        [class]="activeTab() === 'persons'
-          ? 'border-b-4 border-stone-950 px-4 py-2.5 text-sm font-bold text-stone-950 -mb-[2px]'
-          : 'border-b-4 border-transparent px-4 py-2.5 text-sm font-medium text-stone-500 hover:text-stone-900 -mb-[2px]'"
+        [class]="activeTab() === 'persons' ? 'retro-tab retro-tab-active' : 'retro-tab'"
       >
         Assignees ({{ persons().length }})
       </button>
       <button
         type="button"
         (click)="setTab('tasks')"
-        [class]="activeTab() === 'tasks'
-          ? 'border-b-4 border-stone-950 px-4 py-2.5 text-sm font-bold text-stone-950 -mb-[2px]'
-          : 'border-b-4 border-transparent px-4 py-2.5 text-sm font-medium text-stone-500 hover:text-stone-900 -mb-[2px]'"
+        [class]="activeTab() === 'tasks' ? 'retro-tab retro-tab-active' : 'retro-tab'"
       >
         Chores ({{ tasks().length }})
       </button>
     </nav>
 
-    @if (loading()) {
-      <div class="bg-white border-2 border-stone-200 rounded-2xl p-12 text-center">
-        <fa-icon [icon]="faSpinner" [spin]="true" class="text-2xl text-stone-700 mb-2"></fa-icon>
-        <p class="text-sm text-stone-500 m-0">Loading records…</p>
-      </div>
-    } @else {
-      <!-- TAB 1: CHORE ASSIGNMENTS -->
-      @if (activeTab() === 'assignments') {
-        <section class="bg-white border-2 border-stone-950 rounded-2xl shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-base font-bold m-0">Current Pairings</h2>
-              @if (swapSelectionId() !== null) {
-                <p class="text-xs text-amber-800 mt-1 mb-0">
-                  Swap mode active — click another assignment's Swap button, or
-                  <button type="button" (click)="cancelSwap()" class="underline font-semibold">cancel</button>.
-                </p>
+    <!-- Main Workspace Card -->
+    <main>
+      @if (loading()) {
+        <div class="retro-card p-6">
+          <div class="retro-block p-12 text-center flex flex-col items-center justify-center gap-3">
+            <fa-icon [icon]="faSpinner" [spin]="true" class="text-4xl text-black"></fa-icon>
+            <p class="text-2xl m-0">LOADING RECORDS…</p>
+          </div>
+        </div>
+      } @else {
+        <!-- TAB 1: CHORE ASSIGNMENTS -->
+        @if (activeTab() === 'assignments') {
+          <section class="retro-card p-5 sm:p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="retro-nav-header">CURRENT PAIRINGS</div>
+              <button
+                type="button"
+                [disabled]="busy()"
+                (click)="openCreateAssignment()"
+                class="retro-btn retro-btn-primary"
+              >
+                <fa-icon [icon]="faPlus" class="text-base"></fa-icon>
+                <span>New Assignment</span>
+              </button>
+            </div>
+
+            @if (swapSelectionId() !== null) {
+              <div class="retro-warning-box flex flex-wrap items-center justify-between gap-2">
+                <span>SWAP MODE ACTIVE — CLICK ANOTHER ASSIGNMENT'S SWAP BUTTON</span>
+                <button
+                  type="button"
+                  (click)="cancelSwap()"
+                  class="retro-btn retro-btn-sm retro-btn-danger"
+                >
+                  Cancel
+                </button>
+              </div>
+            }
+
+            <div class="retro-block overflow-hidden">
+              @if (assignments().length === 0) {
+                <div class="p-10 text-center text-2xl">
+                  NO CHORE ASSIGNMENTS YET. CREATE ASSIGNEES AND CHORES, THEN PAIR THEM HERE.
+                </div>
+              } @else {
+                <div class="overflow-x-auto">
+                  <table class="retro-table">
+                    <thead>
+                      <tr>
+                        <th>Assignee</th>
+                        <th>Chore</th>
+                        <th>Status</th>
+                        <th class="text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (a of assignments(); track a.id) {
+                        <tr [class.retro-row-selected]="swapSelectionId() === a.id">
+                          <td class="text-2xl">{{ a.personName }}</td>
+                          <td class="text-2xl">{{ a.taskName }}</td>
+                          <td>
+                            <span
+                              [class]="a.status === 'DONE'
+                                ? 'retro-badge retro-badge-done'
+                                : 'retro-badge retro-badge-pending'"
+                            >
+                              {{ a.status }}
+                            </span>
+                          </td>
+                          <td>
+                            <div class="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                [disabled]="busy() || assignments().length < 2"
+                                (click)="onSwapClick(a)"
+                                [title]="swapSelectionId() === a.id ? 'Cancel swap' : 'Swap chore with another assignment'"
+                                [class]="swapSelectionId() === a.id
+                                  ? 'retro-btn retro-btn-sm retro-btn-blue'
+                                  : 'retro-btn retro-btn-sm'"
+                              >
+                                <fa-icon [icon]="faExchangeAlt" class="text-sm"></fa-icon>
+                                <span>{{ swapSelectionId() === a.id ? 'Selected' : 'Swap' }}</span>
+                              </button>
+                              <button
+                                type="button"
+                                [disabled]="busy()"
+                                (click)="openEditAssignment(a)"
+                                title="Edit assignment"
+                                class="retro-btn retro-btn-sm"
+                              >
+                                <fa-icon [icon]="faPen" class="text-sm"></fa-icon>
+                              </button>
+                              <button
+                                type="button"
+                                [disabled]="busy()"
+                                (click)="confirmUnassign(a)"
+                                title="Unassign"
+                                class="retro-btn retro-btn-sm retro-btn-danger"
+                              >
+                                <fa-icon [icon]="faUnlink" class="text-sm"></fa-icon>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
               }
             </div>
-            <button
-              type="button"
-              [disabled]="busy()"
-              (click)="openCreateAssignment()"
-              class="inline-flex items-center gap-2 rounded-xl bg-stone-950 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-60 transition"
-            >
-              <fa-icon [icon]="faPlus"></fa-icon>
-              <span>New Assignment</span>
-            </button>
-          </div>
+          </section>
+        }
 
-          @if (assignments().length === 0) {
-            <div class="p-10 text-center text-sm text-stone-500">
-              No chore assignments yet. Create assignees and chores, then pair them here.
+        <!-- TAB 2: ASSIGNEES -->
+        @if (activeTab() === 'persons') {
+          <section class="retro-card p-5 sm:p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="retro-nav-header">ASSIGNEES</div>
+              <button
+                type="button"
+                [disabled]="busy()"
+                (click)="openCreatePerson()"
+                class="retro-btn retro-btn-primary"
+              >
+                <fa-icon [icon]="faPlus" class="text-base"></fa-icon>
+                <span>Add Assignee</span>
+              </button>
             </div>
-          } @else {
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-stone-50 border-b border-stone-200 text-xs uppercase tracking-wider text-stone-500">
-                    <th class="px-5 py-3 font-semibold">Assignee</th>
-                    <th class="px-5 py-3 font-semibold">Chore</th>
-                    <th class="px-5 py-3 font-semibold">Status</th>
-                    <th class="px-5 py-3 font-semibold text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-stone-200 text-sm">
-                  @for (a of assignments(); track a.id) {
-                    <tr [class]="swapSelectionId() === a.id ? 'bg-amber-50' : 'hover:bg-stone-50'">
-                      <td class="px-5 py-3.5 font-semibold">{{ a.personName }}</td>
-                      <td class="px-5 py-3.5">{{ a.taskName }}</td>
-                      <td class="px-5 py-3.5">
-                        <span
-                          [class]="a.status === 'DONE'
-                            ? 'inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800'
-                            : 'inline-flex rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-semibold text-stone-700'"
-                        >
-                          {{ a.status }}
-                        </span>
-                      </td>
-                      <td class="px-5 py-3.5">
-                        <div class="flex items-center justify-end gap-1.5">
-                          <button
-                            type="button"
-                            [disabled]="busy() || assignments().length < 2"
-                            (click)="onSwapClick(a)"
-                            [title]="swapSelectionId() === a.id ? 'Cancel swap' : 'Swap chore with another assignment'"
-                            [class]="swapSelectionId() === a.id
-                              ? 'rounded-lg bg-amber-600 px-2.5 py-1.5 text-xs font-semibold text-white'
-                              : 'rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100 disabled:opacity-40'"
-                          >
-                            <fa-icon [icon]="faExchangeAlt" class="mr-1"></fa-icon>
-                            <span>{{ swapSelectionId() === a.id ? 'Selected' : 'Swap' }}</span>
-                          </button>
-                          <button
-                            type="button"
-                            [disabled]="busy()"
-                            (click)="openEditAssignment(a)"
-                            title="Edit assignment"
-                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
-                          >
-                            <fa-icon [icon]="faPen"></fa-icon>
-                          </button>
-                          <button
-                            type="button"
-                            [disabled]="busy()"
-                            (click)="confirmUnassign(a)"
-                            title="Unassign"
-                            class="rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
-                          >
-                            <fa-icon [icon]="faUnlink"></fa-icon>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
+
+            <div class="retro-block overflow-hidden">
+              @if (persons().length === 0) {
+                <div class="p-10 text-center text-2xl">
+                  NO ASSIGNEES CONFIGURED YET.
+                </div>
+              } @else {
+                <div class="overflow-x-auto">
+                  <table class="retro-table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Current Assignment</th>
+                        <th class="text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (p of persons(); track p.id) {
+                        <tr>
+                          <td class="text-2xl">{{ p.name }}</td>
+                          <td>
+                            @if (p.assignedTaskName) {
+                              <span class="retro-badge retro-badge-cyan">
+                                Assigned: {{ p.assignedTaskName }}
+                              </span>
+                            } @else {
+                              <span class="retro-badge retro-badge-muted">
+                                Unassigned
+                              </span>
+                            }
+                          </td>
+                          <td>
+                            <div class="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                [disabled]="busy()"
+                                (click)="openEditPerson(p)"
+                                title="Rename assignee"
+                                class="retro-btn retro-btn-sm"
+                              >
+                                <fa-icon [icon]="faPen" class="text-sm"></fa-icon>
+                              </button>
+                              <button
+                                type="button"
+                                [disabled]="busy()"
+                                (click)="confirmDeletePerson(p)"
+                                title="Delete assignee"
+                                class="retro-btn retro-btn-sm retro-btn-danger"
+                              >
+                                <fa-icon [icon]="faTrash" class="text-sm"></fa-icon>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
             </div>
-          }
-        </section>
+          </section>
+        }
+
+        <!-- TAB 3: CHORES -->
+        @if (activeTab() === 'tasks') {
+          <section class="retro-card p-5 sm:p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="retro-nav-header">CHORES (ROTATION ORDER)</div>
+              <button
+                type="button"
+                [disabled]="busy()"
+                (click)="openCreateTask()"
+                class="retro-btn retro-btn-primary"
+              >
+                <fa-icon [icon]="faPlus" class="text-base"></fa-icon>
+                <span>Add Chore</span>
+              </button>
+            </div>
+
+            <div class="retro-block overflow-hidden">
+              @if (tasks().length === 0) {
+                <div class="p-10 text-center text-2xl">
+                  NO CHORES CONFIGURED YET.
+                </div>
+              } @else {
+                <div class="overflow-x-auto">
+                  <table class="retro-table">
+                    <thead>
+                      <tr>
+                        <th class="w-24">Order</th>
+                        <th>Chore</th>
+                        <th>Assigned To</th>
+                        <th class="text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (t of tasks(); track t.id) {
+                        <tr>
+                          <td>
+                            <span class="retro-badge retro-badge-pending">#{{ t.sequence }}</span>
+                          </td>
+                          <td class="text-2xl">{{ t.name }}</td>
+                          <td>
+                            @if (t.assignedPersonName) {
+                              <span class="retro-badge retro-badge-cyan">
+                                {{ t.assignedPersonName }}
+                              </span>
+                            } @else {
+                              <span class="retro-badge retro-badge-muted">
+                                Unassigned
+                              </span>
+                            }
+                          </td>
+                          <td>
+                            <div class="flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                [disabled]="busy()"
+                                (click)="openEditTask(t)"
+                                title="Edit chore"
+                                class="retro-btn retro-btn-sm"
+                              >
+                                <fa-icon [icon]="faPen" class="text-sm"></fa-icon>
+                              </button>
+                              <button
+                                type="button"
+                                [disabled]="busy()"
+                                (click)="confirmDeleteTask(t)"
+                                title="Delete chore"
+                                class="retro-btn retro-btn-sm retro-btn-danger"
+                              >
+                                <fa-icon [icon]="faTrash" class="text-sm"></fa-icon>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            </div>
+          </section>
+        }
       }
-
-      <!-- TAB 2: ASSIGNEES -->
-      @if (activeTab() === 'persons') {
-        <section class="bg-white border-2 border-stone-950 rounded-2xl shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
-            <h2 class="text-base font-bold m-0">Assignees</h2>
-            <button
-              type="button"
-              [disabled]="busy()"
-              (click)="openCreatePerson()"
-              class="inline-flex items-center gap-2 rounded-xl bg-stone-950 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-60 transition"
-            >
-              <fa-icon [icon]="faPlus"></fa-icon>
-              <span>Add Assignee</span>
-            </button>
-          </div>
-
-          @if (persons().length === 0) {
-            <div class="p-10 text-center text-sm text-stone-500">
-              No assignees configured yet.
-            </div>
-          } @else {
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-stone-50 border-b border-stone-200 text-xs uppercase tracking-wider text-stone-500">
-                    <th class="px-5 py-3 font-semibold">Name</th>
-                    <th class="px-5 py-3 font-semibold">Current Assignment</th>
-                    <th class="px-5 py-3 font-semibold text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-stone-200 text-sm">
-                  @for (p of persons(); track p.id) {
-                    <tr class="hover:bg-stone-50">
-                      <td class="px-5 py-3.5 font-semibold">{{ p.name }}</td>
-                      <td class="px-5 py-3.5">
-                        @if (p.assignedTaskName) {
-                          <span class="inline-flex rounded-full bg-stone-900 px-2.5 py-0.5 text-xs font-medium text-white">
-                            Assigned: {{ p.assignedTaskName }}
-                          </span>
-                        } @else {
-                          <span class="inline-flex rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-600">
-                            Unassigned
-                          </span>
-                        }
-                      </td>
-                      <td class="px-5 py-3.5">
-                        <div class="flex items-center justify-end gap-1.5">
-                          <button
-                            type="button"
-                            [disabled]="busy()"
-                            (click)="openEditPerson(p)"
-                            title="Rename assignee"
-                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
-                          >
-                            <fa-icon [icon]="faPen"></fa-icon>
-                          </button>
-                          <button
-                            type="button"
-                            [disabled]="busy()"
-                            (click)="confirmDeletePerson(p)"
-                            title="Delete assignee"
-                            class="rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
-                          >
-                            <fa-icon [icon]="faTrash"></fa-icon>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            </div>
-          }
-        </section>
-      }
-
-      <!-- TAB 3: CHORES -->
-      @if (activeTab() === 'tasks') {
-        <section class="bg-white border-2 border-stone-950 rounded-2xl shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
-            <h2 class="text-base font-bold m-0">Chores (Rotation Order)</h2>
-            <button
-              type="button"
-              [disabled]="busy()"
-              (click)="openCreateTask()"
-              class="inline-flex items-center gap-2 rounded-xl bg-stone-950 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-60 transition"
-            >
-              <fa-icon [icon]="faPlus"></fa-icon>
-              <span>Add Chore</span>
-            </button>
-          </div>
-
-          @if (tasks().length === 0) {
-            <div class="p-10 text-center text-sm text-stone-500">
-              No chores configured yet.
-            </div>
-          } @else {
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-stone-50 border-b border-stone-200 text-xs uppercase tracking-wider text-stone-500">
-                    <th class="px-5 py-3 font-semibold w-20">Order</th>
-                    <th class="px-5 py-3 font-semibold">Chore</th>
-                    <th class="px-5 py-3 font-semibold">Assigned To</th>
-                    <th class="px-5 py-3 font-semibold text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-stone-200 text-sm">
-                  @for (t of tasks(); track t.id) {
-                    <tr class="hover:bg-stone-50">
-                      <td class="px-5 py-3.5 text-stone-500 font-mono">#{{ t.sequence }}</td>
-                      <td class="px-5 py-3.5 font-semibold">{{ t.name }}</td>
-                      <td class="px-5 py-3.5">
-                        @if (t.assignedPersonName) {
-                          <span class="inline-flex rounded-full bg-stone-900 px-2.5 py-0.5 text-xs font-medium text-white">
-                            {{ t.assignedPersonName }}
-                          </span>
-                        } @else {
-                          <span class="inline-flex rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-600">
-                            Unassigned
-                          </span>
-                        }
-                      </td>
-                      <td class="px-5 py-3.5">
-                        <div class="flex items-center justify-end gap-1.5">
-                          <button
-                            type="button"
-                            [disabled]="busy()"
-                            (click)="openEditTask(t)"
-                            title="Edit chore"
-                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
-                          >
-                            <fa-icon [icon]="faPen"></fa-icon>
-                          </button>
-                          <button
-                            type="button"
-                            [disabled]="busy()"
-                            (click)="confirmDeleteTask(t)"
-                            title="Delete chore"
-                            class="rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
-                          >
-                            <fa-icon [icon]="faTrash"></fa-icon>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            </div>
-          }
-        </section>
-      }
-    }
-  </main>
+    </main>
+  </div>
 </div>
