@@ -1,0 +1,133 @@
+<main class="min-h-screen flex items-center justify-center p-5">
+  <div class="w-full max-w-[420px]">
+    <div class="ui-card p-7 sm:p-8 flex flex-col gap-6">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="ui-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </div>
+        <div class="flex flex-col items-center gap-1.5">
+          <h1 class="ui-heading text-xl font-bold m-0">Chore Check-In</h1>
+          @if (taskId()) {
+            <span class="ui-badge ui-badge-neutral ui-tabular">Chore #{{ taskId() }}</span>
+          }
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      @if (viewState() === 'loading') {
+        <div class="py-8 flex flex-col items-center justify-center gap-3 text-slate-500" aria-live="polite">
+          <fa-icon [icon]="faSpinner" [spin]="true" class="text-xl text-slate-400"></fa-icon>
+          <p class="text-sm m-0">Loading chore details…</p>
+        </div>
+      }
+
+      <!-- Pending State -->
+      @if (viewState() === 'pending' && chore(); as currentChore) {
+        <div class="flex flex-col gap-5">
+          <div class="check-in-task-panel flex flex-col items-center text-center gap-3">
+            <span class="ui-badge ui-badge-pending">
+              <fa-icon [icon]="faClock" class="text-[11px]"></fa-icon>
+              <span>Pending</span>
+            </span>
+
+            <h2 class="ui-heading text-2xl font-bold m-0 break-words w-full">
+              {{ currentChore.taskName }}
+            </h2>
+
+            @if (currentChore.personName) {
+              <div class="inline-flex items-center gap-2 text-sm text-slate-600">
+                <fa-icon [icon]="faUser" class="text-xs text-slate-400"></fa-icon>
+                <span>Assigned to <strong class="font-semibold text-slate-900">{{ currentChore.personName }}</strong></span>
+              </div>
+            }
+          </div>
+
+          @if (submitError()) {
+            <div role="alert" class="ui-alert-error text-center">
+              {{ submitError() }}
+            </div>
+          }
+
+          <button
+            type="button"
+            (click)="onMarkDone()"
+            [disabled]="submitting()"
+            class="ui-btn ui-btn-lg check-in-done-btn w-full"
+          >
+            @if (submitting()) {
+              <fa-icon [icon]="faSpinner" [spin]="true" class="text-sm"></fa-icon>
+              <span>Checking in…</span>
+            } @else {
+              <fa-icon [icon]="faCheck" class="text-sm"></fa-icon>
+              <span>Mark as Done</span>
+            }
+          </button>
+
+          <p class="text-center text-xs text-slate-500 m-0">
+            Tap <strong class="font-medium text-slate-700">Mark as Done</strong> once you've finished this chore.
+          </p>
+        </div>
+      }
+
+      <!-- Done State -->
+      @if (viewState() === 'done' && chore(); as completedChore) {
+        <div class="flex flex-col gap-5" aria-live="polite">
+          <div class="check-in-task-panel check-in-task-panel-done flex flex-col items-center text-center gap-3">
+            <span class="ui-badge ui-badge-done">
+              <fa-icon [icon]="faCheckCircle" class="text-[11px]"></fa-icon>
+              <span>Completed</span>
+            </span>
+
+            <h2 class="ui-heading text-2xl font-bold m-0 break-words w-full">
+              {{ completedChore.taskName }}
+            </h2>
+
+            @if (completedChore.personName) {
+              <div class="inline-flex items-center gap-2 text-sm text-slate-600">
+                <fa-icon [icon]="faUser" class="text-xs text-slate-400"></fa-icon>
+                <span>Assigned to <strong class="font-semibold text-slate-900">{{ completedChore.personName }}</strong></span>
+              </div>
+            }
+          </div>
+
+          <div class="check-in-success-banner flex items-center justify-center gap-2.5 text-center">
+            <fa-icon [icon]="faCheckCircle" class="text-base shrink-0"></fa-icon>
+            <span>All set! This chore has been marked as done.</span>
+          </div>
+        </div>
+      }
+
+      <!-- Error State -->
+      @if (viewState() === 'error') {
+        <div role="alert" class="flex flex-col items-center text-center gap-4">
+          <div class="check-in-error-icon" aria-hidden="true">
+            <fa-icon [icon]="faExclamationTriangle" class="text-lg"></fa-icon>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h2 class="ui-heading text-lg font-bold m-0">{{ errorTitle() }}</h2>
+            <p class="text-sm text-slate-500 m-0">{{ errorMessage() }}</p>
+          </div>
+
+          @if (canRetryLoad()) {
+            <button
+              type="button"
+              (click)="retryLoad()"
+              class="ui-btn ui-btn-secondary ui-btn-lg w-full mt-1"
+            >
+              <fa-icon [icon]="faRedo" class="text-xs"></fa-icon>
+              <span>Try again</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <p class="text-center text-xs text-slate-400 mt-4 ui-tabular">
+      {{ currentTime() }}
+    </p>
+  </div>
+</main>

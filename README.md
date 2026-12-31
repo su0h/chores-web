@@ -19,6 +19,7 @@ The legacy public chore-displaying components (`ChoresContainerComponent`, `Head
 - **Assignees**: Add, rename, and safely delete persons (warns before unassigning + deleting).
 - **Chores**: Add, rename, reorder rotation sequence, and safely delete tasks.
 - **Rotation Controls**: Displays last modified timestamp with confirmed **Shift Forward** and **Unshift** actions.
+- **QR Chore Check-In**: Public check-in view at `/check-in?taskId=<id>` (also supporting `/check-in/<id>` and redirecting `/check-in.html?taskId=<id>` for existing QR codes) backed by `GET/POST /api/v1.0/task-assignments/acknowledge/{taskId}`.
 - **Account Management**: Provider badge (`Local` / `Pocket ID`), Change Password dialog (local accounts), and Sign Out.
 
 ## Local Development

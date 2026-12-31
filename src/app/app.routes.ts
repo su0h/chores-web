@@ -29,6 +29,27 @@ export const routes: Routes = [
       )
   },
   {
+    path: 'check-in',
+    title: 'Chore Check-In',
+    loadComponent: () =>
+      import('./pages/check-in/check-in.component').then(
+        m => m.CheckInComponent
+      )
+  },
+  {
+    path: 'check-in/:taskId',
+    title: 'Chore Check-In',
+    loadComponent: () =>
+      import('./pages/check-in/check-in.component').then(
+        m => m.CheckInComponent
+      )
+  },
+  {
+    path: 'check-in.html',
+    redirectTo: 'check-in',
+    pathMatch: 'full'
+  },
+  {
     path: '**',
     redirectTo: 'admin'
   }

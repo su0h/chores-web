@@ -8,7 +8,8 @@ const EXCLUDED_AUTH_PATHS = [
   '/api/v1.0/auth/refresh',
   '/api/v1.0/auth/logout',
   '/api/v1.0/auth/config',
-  '/api/v1.0/auth/oidc/'
+  '/api/v1.0/auth/oidc/',
+  '/api/v1.0/task-assignments/acknowledge/'
 ];
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
