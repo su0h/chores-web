@@ -1,30 +1,35 @@
-#!/bin/bash
+#!/bin/sh
+set -eu
 
-# (Potential) path to the main JavaScript file
-MAIN_JS_FILE=$(find /usr/share/nginx/html/ -name "main-*.js" | head -n 1)
-
-# Check if the main file exists
-if [ ! -f "$MAIN_JS_FILE" ]; then
-  echo "Error: Angular's main JavaScript file not found! Are you sure it was copied to .../nginx/html correctly?"
+# Validate API_BASE_URL (allow empty when API_SAME_ORIGIN=true for Nginx /api/ reverse-proxy setups)
+if [ "${API_SAME_ORIGIN:-false}" = "true" ]; then
+  API_BASE_URL="${API_BASE_URL:-}"
+  echo "Using same-origin API mode (API_BASE_URL='${API_BASE_URL}')"
+elif [ -z "${API_BASE_URL:-}" ]; then
+  echo "Error: API_BASE_URL environment variable is not set (or set API_SAME_ORIGIN=true for same-origin proxy)."
   exit 1
 else
-  echo "Main JavaScript file found: $MAIN_JS_FILE"
+  echo "Using API_BASE_URL: $API_BASE_URL"
 fi
 
-# Check if API_BASE_URL was provided
-if [ -z "$API_BASE_URL" ]; then
-  echo "API_BASE_URL environment variable is not set."
-  exit 1
-else
-  echo "Using API_BASE_URL from environment variable: $API_BASE_URL"
+export API_BASE_URL
+
+# Substitute ${API_BASE_URL} across all generated JS chunks (supports lazy-loaded routes)
+FOUND=0
+for JS_FILE in /usr/share/nginx/html/*.js; do
+  [ -f "$JS_FILE" ] || continue
+  if grep -q '\${API_BASE_URL}' "$JS_FILE"; then
+    TEMP_FILE="${JS_FILE}.tmp"
+    envsubst '${API_BASE_URL}' < "$JS_FILE" > "$TEMP_FILE"
+    mv "$TEMP_FILE" "$JS_FILE"
+    echo "Updated $JS_FILE"
+    FOUND=1
+  fi
+done
+
+if [ "$FOUND" -eq 0 ]; then
+  echo "Warning: No JS bundle contained \${API_BASE_URL} placeholder."
 fi
 
-# Path to the environment file
-TEMP_FILE="/usr/share/nginx/html/main.tmp.js"
-
-echo "Updating $MAIN_JS_FILE with API_BASE_URL: $API_BASE_URL"
-envsubst '${API_BASE_URL}' < "$MAIN_JS_FILE" > "$TEMP_FILE" && mv "$TEMP_FILE" "$MAIN_JS_FILE"
-
-# Start Nginx"
-echo "Done. You may now access the web application."
-nginx -g 'daemon off;'
+echo "Starting Nginx on port 4200..."
+exec nginx -g 'daemon off;'
