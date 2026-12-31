@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
 })
 export class ChoreService {
   private _taskAssignments: Array<TaskAssignment>;
-  private tasksApi = environment.API_URL;
+  private tasksApi = `${environment.API_BASE_URL}/api/v1.0/task-assignments`;
   private _lastModified: Date;
 
   // For "notifying" components that there is an update with the taskAssignment list

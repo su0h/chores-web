@@ -1,10 +1,12 @@
-<div class="w-64 p-5">
-    <h1 mat-dialog-title>Confirmation</h1>
-    <div mat-dialog-content class="mb-5">
-      <p>{{ data.message }}</p>
-    </div>
-    <div mat-dialog-actions class="w-max mx-auto">
-      <button mat-raised-button (click)="onNoClick()">No</button>
-      <button mat-raised-button class="primary-btn" (click)="onYesClick()">Yes</button>
-    </div>
+<div class="w-80 sm:w-[400px] p-6 flex flex-col gap-5">
+  <div>
+    <h2 class="ui-heading text-base font-bold m-0">{{ data.header }}</h2>
+    <p class="text-sm text-slate-600 mt-1.5 mb-0 leading-relaxed">
+      {{ data.message }}
+    </p>
+  </div>
+  <div class="flex justify-end gap-2.5">
+    <button type="button" class="ui-btn ui-btn-secondary" (click)="onNoClick()">Cancel</button>
+    <button type="button" class="ui-btn ui-btn-primary" (click)="onYesClick()">Confirm</button>
+  </div>
 </div>
