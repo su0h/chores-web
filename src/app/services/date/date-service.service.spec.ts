@@ -1,13 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { DatePipe } from '@angular/common';
+import { DateService } from './date-service.service';
 
-import { DateServiceService } from './date-service.service';
-
-describe('DateServiceService', () => {
-  let service: DateServiceService;
+describe('DateService', () => {
+  let service: DateService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(DateServiceService);
+    TestBed.configureTestingModule({
+      providers: [DatePipe]
+    });
+    service = TestBed.inject(DateService);
   });
 
   it('should be created', () => {
