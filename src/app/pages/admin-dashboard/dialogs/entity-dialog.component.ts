@@ -25,57 +25,55 @@ export interface EntityDialogResult {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MatDialogModule, MatButtonModule],
   template: `
-    <div class="w-80 sm:w-[420px] p-5 flex flex-col gap-4">
-      <div class="retro-nav-header text-center">{{ data.title }}</div>
+    <div class="w-80 sm:w-[420px] p-6 flex flex-col gap-5">
+      <h2 class="ui-heading text-base font-bold m-0">{{ data.title }}</h2>
       <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
-        <div class="retro-block-flat p-4 flex flex-col gap-4">
-          <div>
-            <label for="entityName" class="retro-label">
-              {{ data.label }}
-            </label>
-            <input
-              id="entityName"
-              type="text"
-              formControlName="name"
-              [placeholder]="data.placeholder"
-              class="retro-input"
-            />
-            @if (form.controls.name.touched && form.controls.name.hasError('required')) {
-              <p class="retro-field-error m-0">Name is required.</p>
-            }
-            @if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
-              <p class="retro-field-error m-0">Maximum length is 100 characters.</p>
-            }
-          </div>
-
-          @if (data.showSequence) {
-            <div>
-              <label for="entitySequence" class="retro-label">
-                Rotation Sequence (0 = first)
-              </label>
-              <input
-                id="entitySequence"
-                type="number"
-                min="0"
-                [max]="data.maxSequence ?? 99"
-                formControlName="sequence"
-                class="retro-input"
-              />
-            </div>
+        <div>
+          <label for="entityName" class="ui-label">
+            {{ data.label }}
+          </label>
+          <input
+            id="entityName"
+            type="text"
+            formControlName="name"
+            [placeholder]="data.placeholder"
+            class="ui-input"
+          />
+          @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+            <p class="ui-field-error m-0">Name is required.</p>
+          }
+          @if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
+            <p class="ui-field-error m-0">Maximum length is 100 characters.</p>
           }
         </div>
 
-        <div class="flex justify-end gap-3">
+        @if (data.showSequence) {
+          <div>
+            <label for="entitySequence" class="ui-label">
+              Rotation Sequence (0 = first)
+            </label>
+            <input
+              id="entitySequence"
+              type="number"
+              min="0"
+              [max]="data.maxSequence ?? 99"
+              formControlName="sequence"
+              class="ui-input"
+            />
+          </div>
+        }
+
+        <div class="flex justify-end gap-2.5 pt-2">
           <button
             type="button"
             (click)="cancel()"
-            class="retro-btn"
+            class="ui-btn ui-btn-secondary"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="retro-btn retro-btn-primary"
+            class="ui-btn ui-btn-primary"
           >
             {{ data.submitLabel || 'Save' }}
           </button>

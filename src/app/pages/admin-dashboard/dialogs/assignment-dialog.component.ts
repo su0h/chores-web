@@ -27,13 +27,18 @@ export interface AssignmentDialogResult {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MatDialogModule],
   template: `
-    <div class="w-80 sm:w-[420px] p-5 flex flex-col gap-4">
-      <div class="retro-nav-header text-center">
-        {{ data.mode === 'create' ? 'New Chore Assignment' : 'Edit Chore Assignment' }}
+    <div class="w-80 sm:w-[420px] p-6 flex flex-col gap-5">
+      <div>
+        <h2 class="ui-heading text-base font-bold m-0">
+          {{ data.mode === 'create' ? 'New Chore Assignment' : 'Edit Chore Assignment' }}
+        </h2>
+        <p class="text-xs text-slate-500 mt-1 mb-0">
+          {{ data.mode === 'create' ? 'Pair an available assignee with an unassigned chore.' : 'Update the assignee, chore, or completion status.' }}
+        </p>
       </div>
 
       @if (availablePersons.length === 0 || availableTasks.length === 0) {
-        <div class="retro-warning-box text-center">
+        <div class="ui-alert-warning">
           @if (availablePersons.length === 0) {
             No unassigned assignees available. Add an assignee or unassign one first.
           } @else {
@@ -44,66 +49,64 @@ export interface AssignmentDialogResult {
           <button
             type="button"
             (click)="cancel()"
-            class="retro-btn retro-btn-primary"
+            class="ui-btn ui-btn-primary"
           >
             Close
           </button>
         </div>
       } @else {
         <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
-          <div class="retro-block-flat p-4 flex flex-col gap-4">
-            <div>
-              <label for="personId" class="retro-label">Assignee</label>
-              <select
-                id="personId"
-                formControlName="personId"
-                class="retro-select"
-              >
-                @for (person of availablePersons; track person.id) {
-                  <option [ngValue]="person.id">{{ person.name }}</option>
-                }
-              </select>
-            </div>
-
-            <div>
-              <label for="taskId" class="retro-label">Chore</label>
-              <select
-                id="taskId"
-                formControlName="taskId"
-                class="retro-select"
-              >
-                @for (task of availableTasks; track task.id) {
-                  <option [ngValue]="task.id">{{ task.name }} (#{{ task.sequence }})</option>
-                }
-              </select>
-            </div>
-
-            @if (data.mode === 'edit') {
-              <div>
-                <label for="status" class="retro-label">Status</label>
-                <select
-                  id="status"
-                  formControlName="status"
-                  class="retro-select"
-                >
-                  <option value="PENDING">PENDING</option>
-                  <option value="DONE">DONE</option>
-                </select>
-              </div>
-            }
+          <div>
+            <label for="personId" class="ui-label">Assignee</label>
+            <select
+              id="personId"
+              formControlName="personId"
+              class="ui-select"
+            >
+              @for (person of availablePersons; track person.id) {
+                <option [ngValue]="person.id">{{ person.name }}</option>
+              }
+            </select>
           </div>
 
-          <div class="flex justify-end gap-3">
+          <div>
+            <label for="taskId" class="ui-label">Chore</label>
+            <select
+              id="taskId"
+              formControlName="taskId"
+              class="ui-select"
+            >
+              @for (task of availableTasks; track task.id) {
+                <option [ngValue]="task.id">{{ task.name }} (#{{ task.sequence }})</option>
+              }
+            </select>
+          </div>
+
+          @if (data.mode === 'edit') {
+            <div>
+              <label for="status" class="ui-label">Status</label>
+              <select
+                id="status"
+                formControlName="status"
+                class="ui-select"
+              >
+                <option value="PENDING">Pending</option>
+                <option value="DONE">Done</option>
+              </select>
+            </div>
+          }
+
+          <div class="flex justify-end gap-2.5 pt-2">
             <button
               type="button"
               (click)="cancel()"
-              class="retro-btn"
+              class="ui-btn ui-btn-secondary"
             >
               Cancel
             </button>
             <button
               type="submit"
-              class="retro-btn retro-btn-primary"
+              class="ui-btn ui-btn-primary"
             >
               {{ data.mode === 'create' ? 'Assign' : 'Save Changes' }}
             </button>

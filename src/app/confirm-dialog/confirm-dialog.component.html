@@ -1,10 +1,12 @@
-<div class="w-80 sm:w-96 p-5 flex flex-col gap-4">
-  <div class="retro-nav-header text-center">{{ data.header }}</div>
-  <div class="retro-block-flat p-4 text-center text-xl">
-    <p class="m-0">{{ data.message }}</p>
+<div class="w-80 sm:w-[400px] p-6 flex flex-col gap-5">
+  <div>
+    <h2 class="ui-heading text-base font-bold m-0">{{ data.header }}</h2>
+    <p class="text-sm text-slate-600 mt-1.5 mb-0 leading-relaxed">
+      {{ data.message }}
+    </p>
   </div>
-  <div class="flex justify-end gap-3">
-    <button type="button" class="retro-btn" (click)="onNoClick()">No</button>
-    <button type="button" class="retro-btn retro-btn-primary" (click)="onYesClick()">Yes</button>
+  <div class="flex justify-end gap-2.5">
+    <button type="button" class="ui-btn ui-btn-secondary" (click)="onNoClick()">Cancel</button>
+    <button type="button" class="ui-btn ui-btn-primary" (click)="onYesClick()">Confirm</button>
   </div>
 </div>

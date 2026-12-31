@@ -11,76 +11,69 @@ import { ApiErrorResponse } from '../../../models/admin.models';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MatDialogModule],
   template: `
-    <div class="w-80 sm:w-[420px] p-5 flex flex-col gap-4">
-      <div class="retro-nav-header text-center">Change Password</div>
-
-      <p class="text-lg m-0 text-center leading-tight">
-        Changing your password revokes all active sessions and signs you out.
-      </p>
+    <div class="w-80 sm:w-[420px] p-6 flex flex-col gap-5">
+      <div>
+        <h2 class="ui-heading text-base font-bold m-0">Change Password</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-0">
+          Changing your password revokes all active sessions and signs you out.
+        </p>
+      </div>
 
       @if (errorMessage()) {
-        <div class="retro-error-box text-center">
+        <div class="ui-alert-error">
           {{ errorMessage() }}
         </div>
       }
 
       <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4" novalidate>
-        <div class="retro-block-flat p-4 flex flex-col gap-3.5">
-          <div>
-            <label for="currentPassword" class="retro-label">
-              Current Password
-            </label>
-            <input
-              id="currentPassword"
-              type="password"
-              formControlName="currentPassword"
-              autocomplete="current-password"
-              class="retro-input"
-            />
-          </div>
-
-          <div>
-            <label for="newPassword" class="retro-label">
-              New Password (min 12 chars)
-            </label>
-            <input
-              id="newPassword"
-              type="password"
-              formControlName="newPassword"
-              autocomplete="new-password"
-              class="retro-input"
-            />
-            @if (form.controls.newPassword.touched && form.controls.newPassword.hasError('minlength')) {
-              <p class="retro-field-error m-0">New password must be at least 12 characters.</p>
-            }
-          </div>
-
-          <div>
-            <label for="confirmPassword" class="retro-label">
-              Confirm New Password
-            </label>
-            <input
-              id="confirmPassword"
-              type="password"
-              formControlName="confirmPassword"
-              autocomplete="new-password"
-              class="retro-input"
-            />
-          </div>
+        <div>
+          <label for="currentPassword" class="ui-label">Current Password</label>
+          <input
+            id="currentPassword"
+            type="password"
+            formControlName="currentPassword"
+            autocomplete="current-password"
+            class="ui-input"
+          />
         </div>
 
-        <div class="flex justify-end gap-3">
+        <div>
+          <label for="newPassword" class="ui-label">New Password (min 12 chars)</label>
+          <input
+            id="newPassword"
+            type="password"
+            formControlName="newPassword"
+            autocomplete="new-password"
+            class="ui-input"
+          />
+          @if (form.controls.newPassword.touched && form.controls.newPassword.hasError('minlength')) {
+            <p class="ui-field-error m-0">New password must be at least 12 characters.</p>
+          }
+        </div>
+
+        <div>
+          <label for="confirmPassword" class="ui-label">Confirm New Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            autocomplete="new-password"
+            class="ui-input"
+          />
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
           <button
             type="button"
             (click)="cancel()"
-            class="retro-btn"
+            class="ui-btn ui-btn-secondary"
           >
             Cancel
           </button>
           <button
             type="submit"
             [disabled]="submitting()"
-            class="retro-btn retro-btn-primary"
+            class="ui-btn ui-btn-primary"
           >
             {{ submitting() ? 'Updating…' : 'Update Password' }}
           </button>

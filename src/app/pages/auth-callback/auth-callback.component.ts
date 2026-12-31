@@ -9,25 +9,19 @@ import { AuthService } from '../../services/auth/auth.service';
   standalone: true,
   imports: [FontAwesomeModule],
   template: `
-    <div class="min-h-screen flex items-center justify-center p-5">
-      <div class="retro-card p-6 pb-7 max-w-[400px] w-full flex flex-col gap-5 text-center">
-        <div class="retro-status-bar">
-          <span>OIDC</span>
-          <span>[ AUTH CALLBACK ]</span>
+    <main class="min-h-screen flex items-center justify-center p-5">
+      <div class="ui-card p-8 max-w-[380px] w-full flex flex-col items-center text-center gap-4">
+        <div class="ui-brand-mark" aria-hidden="true">
+          <fa-icon [icon]="faSpinner" [spin]="true" class="text-sm"></fa-icon>
         </div>
-
-        <div class="retro-nav-header">POCKET ID AUTH</div>
-
-        <div class="retro-block p-7 flex flex-col items-center justify-center gap-3 min-h-[150px]">
-          <fa-icon [icon]="faSpinner" [spin]="true" class="text-4xl text-black"></fa-icon>
-          <p class="text-2xl m-0">
+        <div>
+          <h1 class="ui-heading text-lg font-bold m-0">Completing sign-in</h1>
+          <p class="text-sm text-slate-500 mt-1 mb-0">
             Completing Pocket ID sign-in…
           </p>
         </div>
-
-        <div class="text-lg">PLEASE WAIT...</div>
       </div>
-    </div>
+    </main>
   `
 })
 export class AuthCallbackComponent implements OnInit {

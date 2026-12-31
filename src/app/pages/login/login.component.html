@@ -1,117 +1,115 @@
-<div class="min-h-screen flex items-center justify-center p-5">
-  <div class="w-full max-w-[440px]">
-    <div class="retro-card p-6 pb-7 flex flex-col gap-5">
-      <!-- Retro Status Bar -->
-      <div class="retro-status-bar">
-        <span>{{ currentTime() }}</span>
-        <span>[ ADMIN GATE ]</span>
-      </div>
-
-      <!-- Nav Header -->
-      <div
-        class="retro-nav-header text-center"
-        [style.background]="errorMessage() ? 'var(--red)' : null"
-      >
-        {{ errorMessage() ? 'AUTH ERROR' : 'CHORES ADMIN' }}
-      </div>
-
-      <!-- Inner White Block -->
-      <div class="retro-block p-5 flex flex-col gap-4">
-        @if (errorMessage()) {
-          <div role="alert" class="retro-error-box text-center">
-            {{ errorMessage() }}
-          </div>
-        }
-
-        @if (authConfig().localEnabled) {
-          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4" novalidate>
-            <div>
-              <label for="username" class="retro-label">Username</label>
-              <input
-                id="username"
-                type="text"
-                formControlName="username"
-                autocomplete="username"
-                placeholder="Enter admin username"
-                class="retro-input"
-              />
-              @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
-                <p class="retro-field-error m-0">Username is required.</p>
-              }
-            </div>
-
-            <div>
-              <label for="password" class="retro-label">Password</label>
-              <div class="relative">
-                <input
-                  id="password"
-                  [type]="hidePassword() ? 'password' : 'text'"
-                  formControlName="password"
-                  autocomplete="current-password"
-                  placeholder="Enter password"
-                  class="retro-input pr-12"
-                />
-                <button
-                  type="button"
-                  (click)="togglePasswordVisibility()"
-                  [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
-                  class="absolute inset-y-0 right-0 flex items-center px-3.5 text-black hover:text-[#2962FF] bg-transparent border-0 cursor-pointer text-lg"
-                >
-                  <fa-icon [icon]="hidePassword() ? faEye : faEyeSlash"></fa-icon>
-                </button>
-              </div>
-              @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
-                <p class="retro-field-error m-0">Password is required.</p>
-              }
-            </div>
-
-            <button
-              type="submit"
-              [disabled]="submitting()"
-              class="retro-btn retro-btn-primary retro-btn-lg w-full mt-1"
-            >
-              @if (submitting()) {
-                <fa-icon [icon]="faSpinner" [spin]="true" class="text-xl"></fa-icon>
-                <span>Signing in…</span>
-              } @else {
-                <fa-icon [icon]="faLock" class="text-xl"></fa-icon>
-                <span>Sign in</span>
-              }
-            </button>
-          </form>
-        }
-
-        @if (authConfig().localEnabled && authConfig().pocketIdEnabled) {
-          <div class="flex items-center gap-3 my-1">
-            <div class="flex-1 border-t-4 border-dashed border-black"></div>
-            <span class="text-lg">OR</span>
-            <div class="flex-1 border-t-4 border-dashed border-black"></div>
-          </div>
-        }
-
-        @if (authConfig().pocketIdEnabled) {
-          <button
-            type="button"
-            (click)="onPocketIdLogin()"
-            [disabled]="submitting()"
-            class="retro-btn retro-btn-blue w-full py-3 text-2xl"
-          >
-            <fa-icon [icon]="faShieldAlt" class="text-lg"></fa-icon>
-            <span>Sign in with Pocket ID</span>
-          </button>
-        }
-
-        @if (!authConfig().localEnabled && !authConfig().pocketIdEnabled) {
-          <p class="text-center text-xl m-0">
-            No authentication methods are currently enabled on chores-host.
+<main class="min-h-screen flex items-center justify-center p-5">
+  <div class="w-full max-w-[400px]">
+    <div class="ui-card p-7 sm:p-8 flex flex-col gap-6">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="ui-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="ui-heading text-xl font-bold m-0">Chores Admin</h1>
+          <p class="text-sm text-slate-500 mt-1 mb-0">
+            Sign in to manage household chores, assignees, and rotations.
           </p>
-        }
+        </div>
       </div>
 
-      <!-- Instruction Footer -->
-      <div class="text-center text-lg leading-tight">
-        SIGN IN TO MANAGE HOUSEHOLD CHORES, ASSIGNEES, AND ROTATIONS.
-      </div>
+      @if (errorMessage()) {
+        <div role="alert" class="ui-alert-error text-center">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      @if (authConfig().localEnabled) {
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4" novalidate>
+          <div>
+            <label for="username" class="ui-label">Username</label>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              autocomplete="username"
+              placeholder="Enter admin username"
+              class="ui-input"
+            />
+            @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+              <p class="ui-field-error m-0">Username is required.</p>
+            }
+          </div>
+
+          <div>
+            <label for="password" class="ui-label">Password</label>
+            <div class="relative">
+              <input
+                id="password"
+                [type]="hidePassword() ? 'password' : 'text'"
+                formControlName="password"
+                autocomplete="current-password"
+                placeholder="Enter password"
+                class="ui-input pr-10"
+              />
+              <button
+                type="button"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-700 bg-transparent border-0 cursor-pointer text-sm"
+              >
+                <fa-icon [icon]="hidePassword() ? faEye : faEyeSlash"></fa-icon>
+              </button>
+            </div>
+            @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+              <p class="ui-field-error m-0">Password is required.</p>
+            }
+          </div>
+
+          <button
+            type="submit"
+            [disabled]="submitting()"
+            class="ui-btn ui-btn-primary ui-btn-lg w-full mt-1"
+          >
+            @if (submitting()) {
+              <fa-icon [icon]="faSpinner" [spin]="true" class="text-sm"></fa-icon>
+              <span>Signing in…</span>
+            } @else {
+              <fa-icon [icon]="faLock" class="text-xs"></fa-icon>
+              <span>Sign in</span>
+            }
+          </button>
+        </form>
+      }
+
+      @if (authConfig().localEnabled && authConfig().pocketIdEnabled) {
+        <div class="flex items-center gap-3">
+          <div class="flex-1 border-t border-slate-200"></div>
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">or</span>
+          <div class="flex-1 border-t border-slate-200"></div>
+        </div>
+      }
+
+      @if (authConfig().pocketIdEnabled) {
+        <button
+          type="button"
+          (click)="onPocketIdLogin()"
+          [disabled]="submitting()"
+          class="ui-btn ui-btn-secondary ui-btn-lg w-full"
+        >
+          <fa-icon [icon]="faShieldAlt" class="text-sm text-blue-600"></fa-icon>
+          <span>Sign in with Pocket ID</span>
+        </button>
+      }
+
+      @if (!authConfig().localEnabled && !authConfig().pocketIdEnabled) {
+        <p class="text-center text-sm text-slate-500 m-0">
+          No authentication methods are currently enabled on chores-host.
+        </p>
+      }
     </div>
+
+    <p class="text-center text-xs text-slate-400 mt-4 ui-tabular">
+      {{ currentTime() }}
+    </p>
   </div>
-</div>
+</main>
