@@ -1,5 +1,5 @@
 # Stage 1: Build the Angular application
-FROM node:20 AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -8,7 +8,7 @@ COPY . .
 RUN npm run prod
 
 # Stage 2: Create the final image
-FROM nginx:1.27-alpine
+FROM nginx:stable-alpine
 
 RUN apk add --no-cache gettext
 

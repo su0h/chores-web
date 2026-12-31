@@ -20,7 +20,7 @@
       <!-- Loading State -->
       @if (viewState() === 'loading') {
         <div class="py-8 flex flex-col items-center justify-center gap-3 text-slate-500" aria-live="polite">
-          <fa-icon [icon]="faSpinner" [spin]="true" class="text-xl text-slate-400"></fa-icon>
+          <fa-icon [icon]="faSpinner" animation="spin" class="text-xl text-slate-400"></fa-icon>
           <p class="text-sm m-0">Loading chore details…</p>
         </div>
       }
@@ -59,7 +59,7 @@
             class="ui-btn ui-btn-lg check-in-done-btn w-full"
           >
             @if (submitting()) {
-              <fa-icon [icon]="faSpinner" [spin]="true" class="text-sm"></fa-icon>
+              <fa-icon [icon]="faSpinner" animation="spin" class="text-sm"></fa-icon>
               <span>Checking in…</span>
             } @else {
               <fa-icon [icon]="faCheck" class="text-sm"></fa-icon>

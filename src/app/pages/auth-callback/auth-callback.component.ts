@@ -12,7 +12,7 @@ import { AuthService } from '../../services/auth/auth.service';
     <main class="min-h-screen flex items-center justify-center p-5">
       <div class="ui-card p-8 max-w-[380px] w-full flex flex-col items-center text-center gap-4">
         <div class="ui-brand-mark" aria-hidden="true">
-          <fa-icon [icon]="faSpinner" [spin]="true" class="text-sm"></fa-icon>
+          <fa-icon [icon]="faSpinner" animation="spin" class="text-sm"></fa-icon>
         </div>
         <div>
           <h1 class="ui-heading text-lg font-bold m-0">Completing sign-in</h1>

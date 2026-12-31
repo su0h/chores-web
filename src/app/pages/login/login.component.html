@@ -71,7 +71,7 @@
             class="ui-btn ui-btn-primary ui-btn-lg w-full mt-1"
           >
             @if (submitting()) {
-              <fa-icon [icon]="faSpinner" [spin]="true" class="text-sm"></fa-icon>
+              <fa-icon [icon]="faSpinner" animation="spin" class="text-sm"></fa-icon>
               <span>Signing in…</span>
             } @else {
               <fa-icon [icon]="faLock" class="text-xs"></fa-icon>
